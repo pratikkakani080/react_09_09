@@ -16,6 +16,7 @@ import BlogDetails from "../../modules/blogs/blogDetails";
 import Storage from "../../modules/storage";
 import Register from "../../modules/register";
 import Login from "../../modules/login";
+import Global from '../../modules/global'
 
 function Routing() {
   let router = createBrowserRouter([
@@ -33,6 +34,7 @@ function Routing() {
         { path: "/storage", Component: Storage },
         { path: "/register", Component: Register },
         { path: "/login", Component: Login },
+        { path: "/global", Component: Global },
       ],
     },
     { path: "/blog/blogdetails", Component: Cart },

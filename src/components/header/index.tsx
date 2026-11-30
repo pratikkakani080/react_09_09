@@ -8,7 +8,7 @@ function Header() {
     // update with global state management
     const users = JSON.parse(localStorage.getItem("user"));
     const loggedInUserEmail = localStorage.getItem("loggedInUser");
-    setCurrentUser(users.find((el) => el.email === loggedInUserEmail));
+    setCurrentUser(users?.find((el) => el.email === loggedInUserEmail));
   }, []);
 
   return (
@@ -17,7 +17,7 @@ function Header() {
       <Link to="/products">product</Link> <Link to="/cart">cart</Link>{" "}
       <Link to="/contact">contact</Link> <Link to="/blogs">blogs</Link>{" "}
       <span>
-        {currentUser.firstName || ""} {currentUser.lastName || ""}
+        {currentUser?.firstName || ""} {currentUser?.lastName || ""}
       </span>
     </div>
   );

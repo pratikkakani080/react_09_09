@@ -16,6 +16,7 @@ Hooks - basic functionalities
 React Hooks
 useState - temporary data storage
 useEffect - to handle side effects
+useContext - contextAPI - global state management
 fetchAPI
 CRUD operation
 C - Create - POST
