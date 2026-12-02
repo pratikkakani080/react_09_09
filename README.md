@@ -13,10 +13,20 @@ Hooks - basic functionalities
         - hooks should not be called in infinite loops
         - do not define hooks inside one another
 
+
+DOM manipulation
+document.getElementById()
+document.getElementsByTagName()
+document.getElementsByClassName()
+document.querySelector()
+document.querySelectorAll()
+
 React Hooks
 useState - temporary data storage
 useEffect - to handle side effects
-useContext - contextAPI - global state management
+useContext - contextAPI - global state management / Redux / Zustand
+useRef
+
 fetchAPI
 CRUD operation
 C - Create - POST
