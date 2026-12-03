@@ -18,6 +18,7 @@ import Register from "../../modules/register";
 import Login from "../../modules/login";
 import Global from '../../modules/global';
 import UseRefHook from "../../modules/useRefHook";
+import ECalc from "../../modules/eCalc";
 
 function Routing() {
   let router = createBrowserRouter([
@@ -37,6 +38,7 @@ function Routing() {
         { path: "/login", Component: Login },
         { path: "/global", Component: Global },
         { path: "/useref", Component: UseRefHook },
+        { path: "/ecalc", Component: ECalc },
       ],
     },
     { path: "/blog/blogdetails", Component: Cart },

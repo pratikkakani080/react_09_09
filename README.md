@@ -26,6 +26,9 @@ useState - temporary data storage
 useEffect - to handle side effects
 useContext - contextAPI - global state management / Redux / Zustand
 useRef
+useMemo - to cache the value
+useCallback - to cache a function
+memo - to cache full component
 
 fetchAPI
 CRUD operation
