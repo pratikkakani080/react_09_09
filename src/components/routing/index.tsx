@@ -19,6 +19,7 @@ import Login from "../../modules/login";
 import Global from '../../modules/global';
 import UseRefHook from "../../modules/useRefHook";
 import ECalc from "../../modules/eCalc";
+import GraphQl from "../../modules/graphQl";
 
 function Routing() {
   let router = createBrowserRouter([
@@ -39,6 +40,7 @@ function Routing() {
         { path: "/global", Component: Global },
         { path: "/useref", Component: UseRefHook },
         { path: "/ecalc", Component: ECalc },
+        { path: "/gql", Component: GraphQl },
       ],
     },
     { path: "/blog/blogdetails", Component: Cart },
