@@ -54,4 +54,6 @@ undefined - false
 
 Redux
 Graph ql ( dummy servers: https://www.apollographql.com/blog/8-free-to-use-graphql-apis-for-your-projects-and-demos )
-test cases (theory)
+Testing
+Run `npm test` to execute the Jest and React Testing Library component tests.
+Run `npm run test:watch` to rerun tests as files change.
