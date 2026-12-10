@@ -30,6 +30,10 @@ useMemo - to cache the value
 useCallback - to cache a function
 memo - to cache full component
 
+// redux hooks
+useDispatch - to pass data from component to reducer
+useSelector - to fetch data from store to component
+
 fetchAPI
 CRUD operation
 C - Create - POST
