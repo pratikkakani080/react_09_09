@@ -8,10 +8,10 @@ const mySlice = createSlice({
   name: 'my',
   initialState,
   reducers: {
-    increaseCount: (state) => {
+    increaseCount: (state, action) => {
         state.count += 1
     },
-    decreaseCount: (state) => {
+    decreaseCount: (state, action) => {
         state.count -= 1
     },
   },

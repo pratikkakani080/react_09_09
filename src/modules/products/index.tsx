@@ -1,11 +1,15 @@
 import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { Api } from "../../lib/axios/config";
+import { useDispatch, useSelector } from "react-redux";
+import { addToCart } from "../../lib/redux/slices/cartSlice";
 
 function Products() {
+  const dispatch = useDispatch();
+  const cartItem = useSelector((store) => store.cart.cartItem);
+  // const cartItem = JSON.parse(localStorage.getItem("cart")) || [];
   const [loading, setLoading] = useState(false);
   const [products, setProducts] = useState([]);
-  console.log("🚀 ~ Products ~ products:", products);
 
   useEffect(() => {
     // setLoading(true);
@@ -90,7 +94,22 @@ function Products() {
     return "loading";
   }
 
-  console.log("🚀 ~ Products ~ products:", products);
+  const handleAddToCart = (el) => {
+    let addedData = [...cartItem, el];
+    console.log(addedData, el);
+
+    (addedData.map((ele, i, ar) => {
+      if (ele.id === el.id) {
+        let e = { ...ele };
+        e.quantity = e.quantity + 1 || 0;
+        return e;
+      }
+      return ele;
+    }),
+      dispatch(addToCart(addedData)));
+    localStorage.setItem("cart", JSON.stringify(addedData));
+  };
+
   return (
     <>
       <button onClick={getPosts}>Get Post</button>
@@ -104,6 +123,7 @@ function Products() {
               <h4>{el.title}</h4>
               <img src={el.thumbnail} alt="img" />
               <span>{el.price}</span>
+              <button onClick={() => handleAddToCart(el)}>Add to cart</button>
             </div>
           );
         })}
