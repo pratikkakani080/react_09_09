@@ -2,14 +2,15 @@ import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { Api } from "../../lib/axios/config";
 import { useDispatch, useSelector } from "react-redux";
-import { addToCart } from "../../lib/redux/slices/cartSlice";
+import { addToCart, fetchProducts } from "../../lib/redux/slices/cartSlice";
 
 function Products() {
   const dispatch = useDispatch();
   const cartItem = useSelector((store) => store.cart.cartItem);
+  const products = useSelector(store => store.cart.products)
   // const cartItem = JSON.parse(localStorage.getItem("cart")) || [];
   const [loading, setLoading] = useState(false);
-  const [products, setProducts] = useState([]);
+  // const [products, setProducts] = useState([]);
 
   useEffect(() => {
     // setLoading(true);
@@ -22,18 +23,19 @@ function Products() {
     //   .catch((err) => {
     //     console.log(err);
     //   });
-    getProducts();
+    // getProducts();
+    dispatch(fetchProducts())
   }, []);
 
   // axios
-  const getProducts = async () => {
-    try {
-      const res = await Api.get("https://dummyjson.com/products");
-      setProducts(res.products);
-    } catch (error) {
-      console.log(error);
-    }
-  };
+  // const getProducts = async () => {
+  //   try {
+  //     const res = await Api.get("https://dummyjson.com/products");
+  //     setProducts(res.products);
+  //   } catch (error) {
+  //     console.log(error);
+  //   }
+  // };
 
   // async..await
   // try..catch
